@@ -31,7 +31,7 @@ function validationError<ValueType>(
             if (Array.isArray(value)) {
               valueIsValid = value.length > 0;
             } else if (value instanceof Date) {
-              valueIsValid = value.getTime() > 0;
+              valueIsValid = !Number.isNaN(value.getTime());
             }
             break;
           default:
